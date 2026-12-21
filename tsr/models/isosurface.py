@@ -3,7 +3,14 @@ from typing import Callable, Optional, Tuple
 import numpy as np
 import torch
 import torch.nn as nn
-from torchmcubes import marching_cubes
+try:
+    from torchmcubes import marching_cubes
+except ImportError:
+    def marching_cubes(level, threshold):
+        from skimage.measure import marching_cubes as extract
+        vertices, faces, _, _ = extract(level.cpu().numpy(), threshold)
+        # torchmcubes returns coordinates in reverse array order.
+        return torch.from_numpy(vertices[:, ::-1].copy()), torch.from_numpy(faces[:, ::-1].copy()).long()
 
 
 class IsosurfaceHelper(nn.Module):
