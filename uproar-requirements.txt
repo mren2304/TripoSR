@@ -1,0 +1,14 @@
+numpy==1.26.4
+Pillow==11.3.0
+scikit-image==0.25.2
+trimesh==4.6.13
+rembg==2.0.61
+onnxruntime==1.20.1
+omegaconf==2.3.0
+einops==0.8.1
+transformers==4.46.3
+huggingface-hub==0.30.2
+imageio==2.37.0
+plotly==6.1.2
+xatlas==0.0.10
+moderngl==5.12.0
